@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Explore World - Travel Website</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+        }
+
+        header {
+            background-color: #0077b6;
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #023e8a;
+            padding: 15px;
+        }
+
+        nav button {
+            background: none;
+            color: white;
+            border: none;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .page {
+            display: none;
+            padding: 30px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        img {
+            width: 250px;
+            height: 150px;
+            border-radius: 10px;
+        }
+
+        .place {
+            display: inline-block;
+            background: white;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+        }
+
+        footer {
+            background-color: #023e8a;
+            color: white;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>EXPLORE WORLD</h1>
+    <p>Your Journey Begins Here!</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('destinations')">Destinations</button>
+    <button onclick="showPage('contact')">Contact</button>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
+    <h2>Welcome to Explore World</h2>
+
+    <p>Discover beautiful places and enjoy your journey.</p>
+
+    <img src="https://picsum.photos/500/300?random=10">
+
+    <h3>Travel Around the World!</h3>
+
+    <p>Explore new destinations and create wonderful memories.</p>
+
+</div>
+
+<!-- DESTINATIONS PAGE -->
+<div id="destinations" class="page">
+
+    <h2>Popular Destinations</h2>
+
+    <div class="place">
+        <img src="https://picsum.photos/300/200?random=1">
+        <h3>Paris</h3>
+        <p>Explore the city of love.</p>
+    </div>
+
+    <div class="place">
+        <img src="https://picsum.photos/300/200?random=2">
+        <h3>Maldives</h3>
+        <p>Enjoy beautiful beaches.</p>
+    </div>
+
+    <div class="place">
+        <img src="https://picsum.photos/300/200?random=3">
+        <h3>Switzerland</h3>
+        <p>Enjoy amazing mountains.</p>
+    </div>
+
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+
+    <h2>Contact Us</h2>
+
+    <p>We are happy to help you plan your journey!</p>
+
+    <form onsubmit="sendMessage(event)">
+
+        <input type="text" placeholder="Enter Your Name" required>
+        <br>
+
+        <input type="email" placeholder="Enter Your Email" required>
+        <br>
+
+        <textarea placeholder="Enter Your Message" required></textarea>
+        <br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <h3>Email: exploreworld@gmail.com</h3>
+    <h3>Phone: 9876543210</h3>
+
+</div>
+
+<footer>
+    <p>© 2026 Explore World | All Rights Reserved</p>
+</footer>
+
+<script>
+
+    function showPage(pageName) {
+
+        let pages = document.querySelectorAll(".page");
+
+        pages.forEach(function(page) {
+            page.classList.remove("active");
+        });
+
+        document.getElementById(pageName).classList.add("active");
+    }
+
+    function sendMessage(event) {
+        event.preventDefault();
+        alert("Thank you! Your message has been received.");
+    }
+
+</script>
+
+</body>
+</html>
